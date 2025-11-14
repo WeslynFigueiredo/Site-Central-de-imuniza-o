@@ -1,0 +1,34 @@
+/* Configuração de fonte padrão 'Inter' e cores primárias */
+:root {
+    --color-primary: #004d99; /* Azul Municipal */
+    --color-secondary: #00b386; /* Verde Saúde */
+    --color-accent: #ff9900; /* Laranja Destaque */
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+}
+.bg-primary { background-color: var(--color-primary); }
+.text-primary { color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.text-secondary { color: var(--color-secondary); }
+.bg-accent { background-color: var(--color-accent); }
+.text-accent { color: var(--color-accent); }
+/* Estilo para links de navegação suaves */
+html {
+    scroll-behavior: smooth;
+}
+.hero-bg {
+    background-image: linear-gradient(135deg, rgba(0, 77, 153, 0.9), rgba(0, 179, 134, 0.8)), url('https://placehold.co/1200x500/004d99/ffffff?text=Fundo+Comunitário+de+Saúde');
+    background-size: cover;
+    background-position: center;
+}
+/* Estilo para cards de informação */
+.info-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 1rem;
+}
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}

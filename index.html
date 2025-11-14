@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Imunização Municipal</title>
+    <!-- Configuração do Tailwind CSS (Carregado via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuração de fonte padrão 'Inter' e cores primárias */
+        :root {
+            --color-primary: #004d99; /* Azul Municipal */
+            --color-secondary: #00b386; /* Verde Saúde */
+            --color-accent: #ff9900; /* Laranja Destaque */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .text-secondary { color: var(--color-secondary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+        /* Estilo para links de navegação suaves */
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(135deg, rgba(0, 77, 153, 0.9), rgba(0, 179, 134, 0.8)), url('https://placehold.co/1200x500/004d99/ffffff?text=Fundo+Comunitário+de+Saúde');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Estilo para cards de informação */
+        .info-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 1rem;
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Cabeçalho e Navegação -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-2">
+                    <img src="https://placehold.co/40x40/004d99/ffffff?text=PM" alt="Logo Prefeitura" class="rounded-full">
+                    <span class="text-xl font-bold text-primary">Central de Imunização</span>
+                </a>
+                
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8 font-medium">
+                    <a href="#inicio" class="text-gray-600 hover:text-secondary transition duration-150">Início</a>
+                    <a href="#onde-vacinar" class="text-gray-600 hover:text-secondary transition duration-150">Onde Vacinar</a>
+                    <a href="#calendario" class="text-gray-600 hover:text-secondary transition duration-150">Calendário</a>
+                    <a href="#servicos" class="text-gray-600 hover:text-secondary transition duration-150">Serviços Online</a>
+                    <a href="#transparencia" class="text-gray-600 hover:text-secondary transition duration-150">Transparência</a>
+                    <a href="#fale-conosco" class="text-gray-600 hover:text-secondary transition duration-150">Fale Conosco</a>
+                </nav>
+
+                <!-- Botão de Menu Mobile -->
+                <button id="menu-button" class="md:hidden text-primary focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <a href="#inicio" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Início</a>
+            <a href="#onde-vacinar" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Onde Vacinar</a>
+            <a href="#calendario" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Calendário</a>
+            <a href="#servicos" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Serviços Online</a>
+            <a href="#transparencia" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Transparência</a>
+            <a href="#fale-conosco" class="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100">Fale Conosco</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- 2. Seção Início / Home (Destaques e Campanhas) -->
+        <section id="inicio" class="hero-bg text-white py-20 md:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                    VACINAÇÃO: Sua Proteção, Nossa Prioridade.
+                </h1>
+                <p class="text-xl md:text-2xl font-light mb-8">
+                    Informação, transparência e acesso fácil a todos os imunizantes no município.
+                </p>
+                <!-- Botões de Ação Principal -->
+                <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
+                    <a href="#calendario" class="bg-accent hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition duration-300">
+                        Ver Calendário Nacional
+                    </a>
+                    <a href="#onde-vacinar" class="bg-white hover:bg-gray-100 text-primary font-bold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition duration-300">
+                        Encontre o Posto Mais Próximo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTAs de Informação Rápida -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- CTA 1: Calendário -->
+                <div class="info-card bg-white p-6 text-center shadow-lg hover:shadow-xl border border-gray-100">
+                    <i data-lucide="calendar-check" class="w-10 h-10 text-primary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Calendário Atualizado</h3>
+                    <p class="text-gray-600">Esquemas de vacinação para todas as idades e grupos especiais.</p>
+                    <a href="#calendario" class="mt-3 block text-secondary font-medium hover:underline">Acessar Tabelas →</a>
+                </div>
+                <!-- CTA 2: Onde Vacinar -->
+                <div class="info-card bg-white p-6 text-center shadow-lg hover:shadow-xl border border-gray-100">
+                    <i data-lucide="map-pin" class="w-10 h-10 text-secondary mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Locais e Horários</h3>
+                    <p class="text-gray-600">Encontre a Sala de Vacinação mais próxima de você e confira o horário.</p>
+                    <a href="#onde-vacinar" class="mt-3 block text-primary font-medium hover:underline">Ver Mapa de UBSs →</a>
+                </div>
+                <!-- CTA 3: Serviços Online -->
+                <div class="info-card bg-white p-6 text-center shadow-lg hover:shadow-xl border border-gray-100">
+                    <i data-lucide="credit-card" class="w-10 h-10 text-accent mx-auto mb-3"></i>
+                    <h3 class="text-xl font-semibold mb-2">Serviços Digitais</h3>
+                    <p class="text-gray-600">Agendamento de doses e consulta à Carteira de Vacinação online.</p>
+                    <a href="#servicos" class="mt-3 block text-secondary font-medium hover:underline">Acessar Serviços →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notícias e Campanhas Atuais -->
+        <section id="campanhas" class="py-12 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Notícias e Campanhas em Destaque</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Campanha 1: Gripe -->
+                    <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                        <img src="https://placehold.co/400x200/00b386/ffffff?text=Campanha+Gripe" alt="Imagem Campanha Gripe" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <span class="text-sm font-semibold text-secondary">NOVA CAMPANHA</span>
+                            <h4 class="text-xl font-bold mt-1 mb-2">Vacinação contra a Gripe 2024</h4>
+                            <p class="text-gray-600 text-sm">Proteja-se! Grupos prioritários devem agendar ou procurar a UBS mais próxima. Prazo final: XX/XX.</p>
+                            <a href="#" class="mt-3 inline-flex items-center text-primary font-medium hover:underline">
+                                Saiba Mais <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Campanha 2: Multivacinação Infantil -->
+                    <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                        <img src="https://placehold.co/400x200/ff9900/ffffff?text=Multivacinacao" alt="Imagem Multivacinação" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <span class="text-sm font-semibold text-accent">CHAMAMENTO</span>
+                            <h4 class="text-xl font-bold mt-1 mb-2">Atualize a Caderneta Infantil</h4>
+                            <p class="text-gray-600 text-sm">Não deixe a saúde de quem você ama para depois. Leve as crianças aos postos com a caderneta.</p>
+                            <a href="#" class="mt-3 inline-flex items-center text-primary font-medium hover:underline">
+                                Ver Esquemas <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Campanha 3: COVID-19 -->
+                    <div class="bg-gray-50 rounded-lg shadow-md overflow-hidden">
+                        <img src="https://placehold.co/400x200/004d99/ffffff?text=Covid-19+Dose" alt="Imagem COVID-19" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <span class="text-sm font-semibold text-primary">REFORÇO</span>
+                            <h4 class="text-xl font-bold mt-1 mb-2">Dose de Reforço COVID-19</h4>
+                            <p class="text-gray-600 text-sm">Consulte o grupo prioritário e a data da sua última dose. A proteção continua sendo essencial.</p>
+                            <a href="#servicos" class="mt-3 inline-flex items-center text-primary font-medium hover:underline">
+                                Agendar Agora <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3. Seção Onde Vacinar (Locais e Horários) -->
+        <section id="onde-vacinar" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Onde Vacinar - Locais e Horários</h2>
+                
+                <!-- Barra de Pesquisa e Filtro -->
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 mb-6">
+                    <input type="text" placeholder="Pesquisar por UBS, Bairro ou CEP..." class="p-3 border border-gray-300 rounded-lg w-full md:w-2/3 focus:border-primary focus:ring-primary">
+                    <select class="p-3 border border-gray-300 rounded-lg w-full md:w-1/3 focus:border-primary focus:ring-primary">
+                        <option>Filtrar por Bairro</option>
+                        <option>Centro</option>
+                        <option>Bairro A</option>
+                        <option>Bairro B</option>
+                    </select>
+                </div>
+                
+                <!-- Lista de UBSs (Mock) -->
+                <div class="space-y-4 mb-8">
+                    <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-secondary flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary">UBS Central "Dr. Osvaldo Cruz"</h4>
+                            <p class="text-gray-600 text-sm">Rua das Flores, 123 - Centro</p>
+                            <p class="font-medium text-secondary mt-1">Horário da Sala: Seg-Sex, 8h às 17h</p>
+                        </div>
+                        <a href="https://maps.google.com/?q=Rua+das+Flores,+123" target="_blank" class="text-accent hover:text-orange-700 font-medium">
+                            Ver no Mapa <i data-lucide="map" class="w-5 h-5 inline ml-1"></i>
+                        </a>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md border-l-4 border-secondary flex justify-between items-center">
+                        <div>
+                            <h4 class="text-xl font-semibold text-primary">UBS Bairro Norte</h4>
+                            <p class="text-gray-600 text-sm">Av. Principal, 456 - Bairro Norte</p>
+                            <p class="font-medium text-secondary mt-1">Horário da Sala: Seg-Sex, 8h às 16h</p>
+                        </div>
+                        <a href="https://maps.google.com/?q=Av.+Principal,+456" target="_blank" class="text-accent hover:text-orange-700 font-medium">
+                            Ver no Mapa <i data-lucide="map" class="w-5 h-5 inline ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Placeholder para Mapa Interativo -->
+                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center text-gray-500 font-medium border-2 border-dashed border-gray-400">
+                    [Placeholder para Mapa Interativo com integração Google Maps]
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Seção Calendário Nacional de Vacinação -->
+        <section id="calendario" class="py-12 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Calendário Nacional de Vacinação</h2>
+                <p class="mb-6 text-lg text-gray-600">Confira os esquemas de vacinação recomendados pelo Ministério da Saúde para cada faixa etária.</p>
+
+                <!-- Tabs (Abas) para Grupos -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button id="tab-criancas" data-target="content-criancas" class="tab-button px-4 py-2 text-primary font-semibold border-b-2 border-primary transition duration-300">Crianças</button>
+                    <button id="tab-adolescentes" data-target="content-adolescentes" class="tab-button px-4 py-2 text-gray-600 hover:text-primary transition duration-300">Adolescentes</button>
+                    <button id="tab-adultos" data-target="content-adultos" class="tab-button px-4 py-2 text-gray-600 hover:text-primary transition duration-300">Adultos e Idosos</button>
+                    <button id="tab-gestantes" data-target="content-gestantes" class="tab-button px-4 py-2 text-gray-600 hover:text-primary transition duration-300">Gestantes</button>
+                </div>
+
+                <!-- Conteúdo das Tabs -->
+                <div id="content-criancas" class="tab-content bg-gray-50 p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">Esquema Vacinal - Crianças (0 a 10 anos)</h3>
+                    <table class="min-w-full divide-y divide-gray-200 border border-gray-200">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Vacina</th>
+                                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Dose</th>
+                                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Idade Recomendada</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 bg-white">
+                            <tr><td class="px-4 py-2 font-medium">BCG</td><td class="px-4 py-2">Dose Única</td><td class="px-4 py-2">Ao nascer</td></tr>
+                            <tr><td class="px-4 py-2 font-medium">Hepatite B</td><td class="px-4 py-2">1ª Dose</td><td class="px-4 py-2">Ao nascer</td></tr>
+                            <tr><td class="px-4 py-2 font-medium">Penta (DTP/Hib/Hep B)</td><td class="px-4 py-2">1ª, 2ª, 3ª Doses</td><td class="px-4 py-2">2, 4, e 6 meses</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="mt-4 text-sm text-gray-700">Para a tabela completa com reforços e detalhes, clique no link abaixo.</p>
+                    <a href="#" class="mt-3 inline-flex items-center text-primary font-medium hover:underline">
+                        Download da Tabela Completa (PDF) <i data-lucide="download" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <div id="content-adolescentes" class="tab-content hidden bg-gray-50 p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">Esquema Vacinal - Adolescentes (11 a 19 anos)</h3>
+                    <p class="mb-4">Principais destaques: HPV, Meningocócica ACWY e reforços contra Difteria e Tétano (dT).</p>
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                        Ver detalhes do esquema e doses <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+                
+                <div id="content-adultos" class="tab-content hidden bg-gray-50 p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">Esquema Vacinal - Adultos e Idosos</h3>
+                    <p class="mb-4">Foco em dT (a cada 10 anos), Tríplice Viral, Hepatite B e doses específicas para Covid-19 e Gripe anualmente.</p>
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                        Ver detalhes do esquema e doses <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <div id="content-gestantes" class="tab-content hidden bg-gray-50 p-6 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-bold text-secondary mb-4">Esquema Vacinal - Gestantes</h3>
+                    <p class="mb-4">Vacinas importantes: dTpa (contra coqueluche), Hepatite B e Gripe (sazonal). Consulte seu médico e a UBS.</p>
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                        Ver detalhes do esquema e doses <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Documentos Necessários Destaque -->
+                <div class="mt-12 p-6 bg-accent/10 rounded-lg border-l-4 border-accent">
+                    <h4 class="text-xl font-bold text-accent mb-2 flex items-center">
+                        <i data-lucide="clipboard-list" class="w-6 h-6 mr-2"></i> Documentação Obrigatória
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1 ml-4 text-gray-700">
+                        <li>Documento de Identificação com foto (RG, CNH)</li>
+                        <li>CPF ou Cartão Nacional de Saúde (Cartão SUS)</li>
+                        <li>**Caderneta de Vacinação** (Obrigatório para o registro)</li>
+                    </ul>
+                    <p class="mt-3 text-sm italic">Não se esqueça da caderneta para garantir o registro correto no sistema.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Seção Serviços Online -->
+        <section id="servicos" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Serviços Online e Ferramentas</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Serviço 1: Agendamento Online (Mock) -->
+                    <div class="info-card bg-primary text-white p-6 shadow-xl">
+                        <i data-lucide="calendar-plus" class="w-10 h-10 mb-3"></i>
+                        <h4 class="text-2xl font-bold mb-2">Agendamento de Vacinas</h4>
+                        <p class="mb-4">Marque sua dose para campanhas específicas e evite filas. Serviço disponível para grupos prioritários.</p>
+                        <button id="open-agendamento-modal" class="bg-accent hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-full transition duration-300">
+                            Agendar Agora
+                        </button>
+                    </div>
+                    
+                    <!-- Serviço 2: Carteira de Vacinação Digital (Mock) -->
+                    <div class="info-card bg-white text-gray-800 p-6 shadow-xl border border-gray-200">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-secondary mb-3"></i>
+                        <h4 class="text-2xl font-bold mb-2">Carteira Digital</h4>
+                        <p class="mb-4">Consulte seu histórico de vacinação e o de seus dependentes (Integração com o Conecte SUS).</p>
+                        <a href="#" target="_blank" class="text-primary font-bold py-2 px-4 rounded-full border border-primary hover:bg-gray-100 transition duration-300 inline-block">
+                            Acessar com Gov.br
+                        </a>
+                    </div>
+
+                    <!-- Serviço 3: DVA (Declaração de Vacinação Atualizada) (Mock) -->
+                    <div class="info-card bg-white text-gray-800 p-6 shadow-xl border border-gray-200">
+                        <i data-lucide="file-text" class="w-10 h-10 text-primary mb-3"></i>
+                        <h4 class="text-2xl font-bold mb-2">Declaração de Vacinação</h4>
+                        <p class="mb-4">Emita a DVA para comprovação de situação vacinal em matrículas escolares.</p>
+                        <a href="#" target="_blank" class="text-primary font-bold py-2 px-4 rounded-full border border-primary hover:bg-gray-100 transition duration-300 inline-block">
+                            Emitir DVA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Seção Transparência (Dados e Painéis) -->
+        <section id="transparencia" class="py-12 md:py-20 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Transparência e Cobertura Vacinal</h2>
+                <p class="mb-8 text-lg text-gray-700">Acompanhe em tempo real os dados de imunização do nosso município e a meta de cobertura alcançada.</p>
+
+                <!-- Painel de Dados Principais -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-b-4 border-secondary">
+                        <h3 class="text-4xl font-extrabold text-secondary">85.4%</h3>
+                        <p class="text-gray-600 font-medium mt-1">Cobertura Vacinal Geral (Meta: 95%)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-b-4 border-primary">
+                        <h3 class="text-4xl font-extrabold text-primary">450.000</h3>
+                        <p class="text-gray-600 font-medium mt-1">Total de Doses Aplicadas (2024)</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg border-b-4 border-accent">
+                        <h3 class="text-4xl font-extrabold text-accent">92%</h3>
+                        <p class="text-gray-600 font-medium mt-1">Cobertura Sarampo/Caxumba/Rubéola</p>
+                    </div>
+                </div>
+
+                <!-- Gráfico (Mockup) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg mb-10">
+                    <h4 class="text-xl font-bold text-primary mb-4">Acompanhamento da Cobertura Vacinal por Bairro (Exemplo)</h4>
+                    <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center text-gray-500 font-medium">
+                        [Placeholder para Gráfico de Barras/Linhas (Ex: uso de D3.js ou Chart.js)]
+                    </div>
+                </div>
+
+                <!-- Informes Técnicos -->
+                <div class="mt-8">
+                    <h4 class="text-xl font-bold text-primary mb-4">Informes Técnicos e Documentos</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition duration-200 border-l-4 border-gray-300">
+                            <span class="text-gray-700">Nota Técnica 05/2024: Diretrizes da Rede de Frio Municipal</span>
+                            <a href="#" class="text-primary hover:underline font-medium">Download <i data-lucide="file-text" class="w-4 h-4 inline ml-1"></i></a>
+                        </li>
+                        <li class="flex items-center justify-between p-3 bg-white rounded-lg shadow-sm hover:shadow-md transition duration-200 border-l-4 border-gray-300">
+                            <span class="text-gray-700">Material Educativo: Combate à Desinformação (Fake News)</span>
+                            <a href="#" class="text-primary hover:underline font-medium">Acessar <i data-lucide="file-text" class="w-4 h-4 inline ml-1"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Seção Fale Conosco / Dúvidas -->
+        <section id="fale-conosco" class="py-12 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-primary mb-8 border-b-2 border-primary pb-2">Fale Conosco e Perguntas Frequentes (FAQ)</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Formulário de Contato -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-primary mb-4">Entre em Contato</h3>
+                        <form action="#" class="space-y-4 bg-white p-6 rounded-lg shadow-lg">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                                <input type="text" id="nome" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-secondary focus:border-secondary">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" id="email" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-secondary focus:border-secondary">
+                            </div>
+                            <div>
+                                <label for="assunto" class="block text-sm font-medium text-gray-700">Assunto</label>
+                                <select id="assunto" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-secondary focus:border-secondary">
+                                    <option>Dúvida sobre Agendamento</option>
+                                    <option>Relato de Evento Adverso Pós-Vacinação (EAPV)</option>
+                                    <option>Sugestão/Ouvidoria</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="mensagem" class="block text-sm font-medium text-gray-700">Mensagem</label>
+                                <textarea id="mensagem" rows="4" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-secondary focus:border-secondary"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- FAQ (Perguntas Frequentes) -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-primary mb-4">Perguntas Frequentes (FAQ)</h3>
+                        <div id="faq-container" class="space-y-3">
+                            <!-- FAQ Item 1 -->
+                            <div class="bg-white p-4 rounded-lg shadow-md border border-gray-100">
+                                <button data-toggle="faq-1" class="faq-toggle w-full text-left font-semibold text-primary flex justify-between items-center">
+                                    <p>Posso tomar a vacina da gripe e da COVID-19 no mesmo dia?</p>
+                                    <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                                </button>
+                                <div id="faq-1" class="faq-content mt-2 hidden text-gray-700 text-sm">
+                                    Sim, o Ministério da Saúde autoriza a coadministração (aplicação simultânea) das vacinas contra a Influenza (gripe) e COVID-19.
+                                </div>
+                            </div>
+                            <!-- FAQ Item 2 -->
+                            <div class="bg-white p-4 rounded-lg shadow-md border border-gray-100">
+                                <button data-toggle="faq-2" class="faq-toggle w-full text-left font-semibold text-primary flex justify-between items-center">
+                                    <p>Quais são os principais efeitos adversos da vacina?</p>
+                                    <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                                </button>
+                                <div id="faq-2" class="faq-content mt-2 hidden text-gray-700 text-sm">
+                                    Os efeitos mais comuns são dor e vermelhidão no local da aplicação, febre baixa e mal-estar, que geralmente desaparecem em 48 horas. Em caso de reações graves, procure a UBS ou ligue para o telefone de contato.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Agendamento (Mock) -->
+    <div id="agendamento-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-[100]">
+        <div class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md mx-4">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-2xl font-bold text-primary">Agendamento de Dose</h3>
+                <button id="close-agendamento-modal" class="text-gray-500 hover:text-gray-800">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <p class="mb-4 text-gray-700">Esta é uma funcionalidade mock. Em um site real, este formulário faria a integração com o sistema de saúde municipal.</p>
+            <form class="space-y-4">
+                <input type="text" placeholder="Seu CPF" class="w-full p-3 border rounded-md" required>
+                <select class="w-full p-3 border rounded-md" required>
+                    <option value="">Selecione a Campanha</option>
+                    <option>COVID-19 - Reforço</option>
+                    <option>Influenza (Gripe)</option>
+                </select>
+                <input type="date" class="w-full p-3 border rounded-md" required>
+                <button type="submit" class="w-full bg-secondary hover:bg-green-600 text-white font-bold py-3 rounded-lg">
+                    Confirmar Agendamento (Mock)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-primary text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg font-semibold mb-2">Prefeitura Municipal - Central de Imunização</p>
+            <p class="text-sm">Endereço: [Endereço da Secretaria de Saúde] | Telefone: [Seu Telefone]</p>
+            <p class="text-xs mt-4 opacity-75">Desenvolvido para fins demonstrativos. Dados e links são mockups.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Interatividade -->
+    <script>
+        // Função para substituir ícones Lucide SVGs
+        lucide.createIcons();
+
+        // 1. Menu Mobile Toggle
+        document.getElementById('menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // 2. Tabs do Calendário
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove estilos ativos de todos os botões e oculta conteúdos
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('border-primary', 'text-primary');
+                    btn.classList.add('text-gray-600');
+                });
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // Adiciona estilos ativos ao botão clicado e mostra o conteúdo
+                this.classList.add('border-primary', 'text-primary');
+                this.classList.remove('text-gray-600');
+                
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.remove('hidden');
+            });
+        });
+
+        // 3. FAQ Toggle
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-toggle');
+                const content = document.getElementById(targetId);
+                const icon = this.querySelector('i');
+
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // 4. Modal de Agendamento
+        const openModalBtn = document.getElementById('open-agendamento-modal');
+        const closeModalBtn = document.getElementById('close-agendamento-modal');
+        const modal = document.getElementById('agendamento-modal');
+
+        openModalBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // Fechar modal ao clicar fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
